@@ -1,0 +1,14 @@
+[package]
+name = "python-bindings"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "tpt"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.20", features = ["extension-module"] }
+tpt-core = { path = "../tpt-core" }
+physics-2d = { path = "../physics-2d" }
+physics-3d = { path = "../physics-3d" }

@@ -1,0 +1,13 @@
+[package]
+name = "knowledge-mapping"
+version = "0.1.0"
+edition = "2021"
+description = "Knowledge graph and gap analysis system for physics research"
+
+[dependencies]
+tpt-core = { path = "../tpt-core" }
+serde = { version = "1.0", features = ["derive"] }
+petgraph = "0.6"  # For graph algorithms
+regex = "1.10"    # For text processing
+rayon = "1.7"     # For parallel processing
+chrono = { version = "0.4", features = ["serde"] }  # For timestamps

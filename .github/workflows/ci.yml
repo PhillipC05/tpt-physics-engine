@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Rust
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Cache dependencies
+      uses: Swatinem/rust-cache@v2
+
+    - name: Check formatting
+      run: cargo fmt --all -- --check
+
+    - name: Check clippy
+      run: cargo clippy --all-targets --all-features -- -D warnings
+
+    - name: Build
+      run: cargo build --workspace --all-targets
+
+    - name: Run tests
+      run: cargo test --workspace
+
+    - name: Run examples
+      run: |
+        cargo run --example basic_physics
+        cargo run --example physics_2d_demo
+        cargo run --example particle_demo
+        cargo run --example soft_body_demo
+        cargo run --example fluid_demo
+        cargo run --example physics_sandbox
+        cargo run --example constraints_demo
+        cargo run --example simple_physics
+        cargo run --example knowledge_mapping_demo
+        cargo run --example conjecture_challenge_demo
+        cargo run --example martial_arts_analyzer
+        cargo run --example martial_arts_recommender
+
+  windows-test:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Rust
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Cache dependencies
+      uses: Swatinem/rust-cache@v2
+
+    - name: Build
+      run: cargo build --workspace
+
+    - name: Run tests
+      run: cargo test --workspace
+
+  macos-test:
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Rust
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Cache dependencies
+      uses: Swatinem/rust-cache@v2
+
+    - name: Build
+      run: cargo build --workspace
+
+    - name: Run tests
+      run: cargo test --workspace

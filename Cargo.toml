@@ -1,0 +1,24 @@
+[workspace]
+members = ["tpt-core", "physics-2d", "physics-3d", "python-bindings", "knowledge-mapping"]
+
+[package]
+name = "tpt-physics-engine"
+version = "0.1.0"
+edition = "2021"
+description = "A comprehensive, modular physics engine for gaming and scientific research"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/tpt-physics-engine"
+keywords = ["physics", "simulation", "game-engine", "scientific-computing"]
+categories = ["game-engines", "science", "simulation"]
+
+[dependencies]
+nalgebra = "0.32"
+rayon = "1.7"
+thiserror = "1.0"
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+rand = "0.8"
+tpt-core = { path = "tpt-core" }
+physics-2d = { path = "physics-2d" }
+# physics-3d = { path = "physics-3d" }  # Temporarily disabled due to compilation issues
+knowledge-mapping = { path = "knowledge-mapping" }
